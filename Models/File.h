@@ -1,20 +1,24 @@
 #pragma once
-#include <iostream>
-#include<string>
-#include<vector>
+
+#include <string>
+#include <vector>
 
 using namespace std;
 
 class File {
-	private:
-		string name;
-		vector<string> content;
-	public:
-		File(string name);
-		string getName();
-		void append(string text);
-	    string read();
-		void clear();
-		void write(string text);
-		
-		};
+private:
+    string name;
+    vector<string> content;
+
+public:
+    File(const string& name);
+
+    string getName() const;
+
+    void write(const string& text);
+    void append(const string& text);
+    void clear();
+
+    vector<string> read() const;
+    const vector<string>& getContent() const;
+};

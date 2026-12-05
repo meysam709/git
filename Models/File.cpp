@@ -1,28 +1,30 @@
 #include "File.h"
 
-File::File(string name){
-	this->name=name;
+File::File(const string& name) {
+    this->name = name;
 }
 
-string File::getName(){
-	return name;
+string File::getName() const {
+    return name;
 }
 
-void File::clear(){
-	content.clear();
+void File::write(const string& text) {
+    content.clear();
+    content.push_back(text);
 }
 
-void File::append(string text){
-	content.push_back(text);
+void File::append(const string& text) {
+    content.push_back(text);
 }
-void File::write(string text){
-	content.clear();
-	content.push_back(text);
+
+void File::clear() {
+    content.clear();
 }
-string File::read(){
-	string result;
-	for (string text : content){
-		result+=text;
-	}
-	return result;
+
+vector<string> File::read() const {
+    return content;
+}
+
+const vector<string>& File::getContent() const {
+    return content;
 }
